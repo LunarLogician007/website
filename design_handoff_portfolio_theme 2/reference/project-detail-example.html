@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q-Learning Hardware Accelerator | Saravan Kumar</title>
+  <meta name="description" content="Custom ASIC accelerator for Q-learning at 100 MHz with 11.39 µW power">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-theme="teal">
+
+  <!-- ===== animated background ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__grid"></div>
+    <div class="bg__dots"></div>
+    <div class="bg__aurora"><span></span></div>
+    <svg class="bg__circuit" id="bg-circuit" preserveAspectRatio="none"></svg>
+    <div class="bg__noise"></div>
+    <div class="bg__spot" id="bg-spot"></div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="../index.html" class="nav__logo"><span class="lt">&lt;</span>SK<span class="slash">/</span><span class="gt">&gt;</span></a>
+    <div class="nav__links">
+      <a href="../index.html" class="nav__link">Home</a>
+      <a href="../projects.html" class="nav__link is-active">Projects</a>
+      <a href="../blog.html" class="nav__link">Blog</a>
+      <a href="../about.html" class="nav__link">About</a>
+    </div>
+  </nav>
+
+  <section class="page-head container" data-screen-label="Project Detail">
+    <div class="article">
+
+      <a class="article__back reveal" href="../projects.html"><span class="arrow">←</span> Back to all projects</a>
+
+      <div class="article__tags reveal" data-delay="1">
+        <span class="project__tag">vlsi</span>
+        <span class="project__tag">asic</span>
+        <span class="project__tag">machine-learning</span>
+      </div>
+
+      <h1 class="article__title reveal" data-delay="1">VLSI Design — Q-Learning Hardware Accelerator</h1>
+
+      <p class="article__lede reveal" data-delay="2">
+        Custom ASIC accelerator for Q-learning achieving single-cycle Q-value updates at 100 MHz
+        with an 11.39 µW power envelope.
+      </p>
+
+      <div class="article__meta reveal" data-delay="2">
+        <span class="pill">Dec 2025</span>
+        <span>EE671 — VLSI Design</span>
+        <span class="dot">·</span>
+        <span>IIT Bombay</span>
+      </div>
+
+      <div class="article__cover reveal" data-delay="2" style="height: auto; padding: 0;">
+        <img src="https://lunarlogician007.github.io/website/assets/images/Final%20chip%20layout.png" alt="Final chip layout" style="position: relative; z-index: 1; display: block; width: 100%; height: auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="article__cover-glyph" style="display:none;">Q⌬</span>
+      </div>
+
+      <div class="article__body">
+
+        <h2>Overview</h2>
+        <ul>
+          <li>Implemented a <strong>pipelined Q-learning agent</strong> (64×4 state-action space) in <strong>Verilog</strong> using sequential logic, with a hardware-optimized Q-update datapath (FSM, state storage, fixed-point) achieving one update per clock cycle.</li>
+          <li>Executed the complete <strong>ASIC design flow</strong> — RTL, synthesis, and place-and-route — using <strong>Cadence Innovus</strong>.</li>
+          <li>Designed <strong>transistor-level layouts</strong> for X1/X2 inverter, NOR gate, and DFF using <strong>Magic VLSI</strong> with the <strong>Sky130A PDK</strong>.</li>
+        </ul>
+
+        <p>
+          We took Q-learning — a fundamental machine learning algorithm used in everything from game AI to autonomous robots —
+          and built a custom chip to accelerate it. This wasn't just about making things faster; it was about taking an algorithm
+          from theory all the way to physical silicon.
+        </p>
+
+        <h2>The Big Idea</h2>
+        <p>
+          Imagine you're building a robot that needs to navigate a maze. Software-based Q-learning works, but it's slow
+          and power-hungry. For real-time robotics applications like autonomous drones or mobile robots that need to make
+          split-second decisions, milliseconds matter. Our solution? Design a dedicated hardware accelerator that can update
+          Q-values in a single clock cycle.
+        </p>
+
+        <h2>From Algorithm to Silicon</h2>
+
+        <h3>Stage 1 · Designing the Brain (RTL)</h3>
+        <p>
+          We started by implementing the <code>Bellman equation</code> — the mathematical heart of Q-learning — in Verilog. Our design features:
+        </p>
+        <ul>
+          <li>A <strong>Q-table storing 1,024 entries</strong> (64 states × 4 actions)</li>
+          <li>A <strong>4-stage pipeline</strong> for parallel processing</li>
+          <li>Smart <strong>data forwarding logic</strong> to handle hazards (because when you're updating values at lightning speed, you need to make sure old and new data don't collide)</li>
+        </ul>
+
+        <p>
+          The coolest part? We didn't just test it with dummy data. We built a complete maze environment where our hardware
+          agent actually <em>learns</em> to navigate from start to goal, just like a real reinforcement learning agent.
+        </p>
+
+        <pre><code>Training loop: 5,000 episodes
+Success rate: Converged! ✓
+Agent status: Successfully learned optimal policy</code></pre>
+
+        <figure>
+          <img src="https://lunarlogician007.github.io/website/assets/images/waveform.png" alt="Waveform visualization of state transitions, actions, and Q-value updates" onerror="this.parentElement.style.display='none';">
+          <figcaption>// Waveform — state transitions, actions, and Q-value updates over time</figcaption>
+        </figure>
+
+        <h3>Stage 2 · From Code to Gates (Synthesis)</h3>
+        <p>
+          Using Cadence Genus, we transformed our Verilog code into actual logic gates — over 10,000 of them. The synthesis
+          tool optimized our design to meet a 100 MHz clock frequency while balancing area and power consumption.
+        </p>
+
+        <ul class="article__stats">
+          <li class="article__stat"><span class="label">Comb. cells</span><span class="value">4,234</span></li>
+          <li class="article__stat"><span class="label">Seq. cells</span><span class="value">6,066</span></li>
+          <li class="article__stat"><span class="label">Total area</span><span class="value">~65k µm²</span></li>
+        </ul>
+
+        <h3>Stage 3 · Drawing the Chip (Physical Design)</h3>
+        <p>
+          This is where things got really interesting (and challenging). Using Cadence Innovus, we:
+        </p>
+        <ul>
+          <li>Placed all 10,300 cells on the chip</li>
+          <li>Routed thousands of connections without creating any shorts</li>
+          <li>Designed the power distribution network</li>
+          <li>Synthesized a clock tree to ensure every flip-flop gets the clock signal at the right time</li>
+        </ul>
+
+        <h2>The Reality Check</h2>
+        <p>
+          Here's the honest truth: we hit a snag with <strong>hold timing violations</strong>. Our forwarding logic created paths
+          that were <em>too fast</em> — data was changing before the receiving flip-flops were ready for it. We tried buffer insertion,
+          clock skew optimization, and various ECO routes.
+        </p>
+        <blockquote>
+          Did we fix it completely? Not quite. We got it down to <strong>-0.212 ns</strong>, which is manageable but not perfect.
+          In a commercial design, this would require more iterations. But that struggle taught us more about real-world ASIC design
+          than getting it right on the first try ever could.
+        </blockquote>
+
+        <h2>The Results</h2>
+
+        <ul class="article__stats">
+          <li class="article__stat"><span class="label">Clock</span><span class="value">100 MHz</span></li>
+          <li class="article__stat"><span class="label">Power</span><span class="value">11.39 µW</span></li>
+          <li class="article__stat"><span class="label">Throughput</span><span class="value">1 cyc/update</span></li>
+        </ul>
+
+        <p>Despite the timing hiccup, our design works. Post-layout simulations show the agent successfully learning to navigate mazes. We achieved:</p>
+        <ul>
+          <li><strong>Zero</strong> DRC violations (design rules: check!)</li>
+          <li><strong>Zero</strong> antenna violations</li>
+          <li><strong>Zero</strong> connectivity issues</li>
+          <li><strong>Functional correctness</strong> verified at RTL, gate, and layout levels</li>
+          <li>Minor hold timing violation (room for improvement)</li>
+        </ul>
+
+        <h2>What We Learned</h2>
+        <ol>
+          <li><strong>Pipelining is powerful but tricky</strong> — it gives you speed but introduces hazards that need careful handling.</li>
+          <li><strong>Timing closure is an art</strong> — you're constantly juggling setup time, hold time, area, and power.</li>
+          <li><strong>RTL decisions have physical consequences</strong> — architectural choices in code directly impact whether the chip will actually work.</li>
+          <li><strong>Real-world design is iterative</strong> — you don't just write code and it works; you iterate, debug, optimize, and sometimes accept trade-offs.</li>
+        </ol>
+
+        <h2>Why This Matters</h2>
+        <p>
+          This isn't just an academic exercise. Hardware-accelerated machine learning is the future of edge AI — from autonomous
+          vehicles to IoT devices, the ability to learn and adapt in real-time with minimal power consumption is crucial. Our design
+          proves that even complex ML algorithms like Q-learning can be implemented efficiently in custom silicon.
+        </p>
+
+        <hr>
+
+        <div class="article__credits">
+          <div><strong>Team:</strong> Hemang Dave · Jay Patel · Saravan Kumar Boddeda · Srivathsa Thotakura</div>
+          <div><strong>Course:</strong> EE671 — VLSI Design · IIT Bombay · Autumn 2025</div>
+          <div><strong>Tools:</strong> Cadence Genus (Synthesis) · Cadence Innovus (Physical Design) · Icarus Verilog (Simulation)</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <div class="footer__inner">
+      <div class="footer__prompt">
+        <span class="pr">$</span> built with curiosity &amp; solder<span class="cursor"></span>
+      </div>
+      <div class="footer__links">
+        <a class="footer__link" href="https://github.com/LunarLogician007" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="footer__link" href="https://www.linkedin.com/in/saravan-kumar-boddeda-0351b1294" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="footer__link" href="mailto:saravan.kumar@iitb.ac.in">Email ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="../tweaks-panel.jsx"></script>
+  <script src="../script.js"></script>
+  <script type="text/babel" src="../tweaks.jsx"></script>
+</body>
+</html>

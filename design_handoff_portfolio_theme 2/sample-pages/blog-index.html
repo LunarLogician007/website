@@ -1,0 +1,36 @@
+---
+layout: page
+title: Blog &amp; Tutorials
+eyebrow: thinking out loud
+intro: "Setup guides, lab notes, and the occasional deep dive — written for the next person trying to do the thing I just figured out."
+permalink: /blog/
+---
+
+{% assign all_tags = "" | split: "," %}
+{% for p in site.posts %}
+  {% for t in p.tags %}{% assign all_tags = all_tags | push: t %}{% endfor %}
+{% endfor %}
+{% assign all_tags = all_tags | uniq | sort %}
+
+<div class="filters reveal" data-target=".blog">
+  <button class="filter-chip is-active" data-filter="all">All <span class="count">{{ site.posts | size }}</span></button>
+  {% for t in all_tags %}
+    <button class="filter-chip" data-filter="{{ t }}">{{ t }}</button>
+  {% endfor %}
+</div>
+
+<div class="blog-list">
+  {% for post in site.posts %}
+    <a class="blog reveal" data-tags="{{ post.tags | join: ' ' }}" href="{{ post.url | relative_url }}">
+      <div class="blog__icon">{{ post.icon | default: '📝' }}</div>
+      <div>
+        <div class="blog__date">{{ post.date | date: "%b %d, %Y" }}</div>
+        <h3 class="blog__title">{{ post.title }}</h3>
+        <p class="blog__desc">{{ post.excerpt | strip_html | truncate: 220 }}</p>
+        <div class="blog__tags">
+          {% for t in post.tags %}<span>{{ t }}</span>{% endfor %}
+        </div>
+      </div>
+    </a>
+  {% endfor %}
+</div>

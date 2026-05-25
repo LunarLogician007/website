@@ -1,0 +1,46 @@
+---
+layout: page
+title: All Projects
+eyebrow: the workbench
+intro: "Hardware, embedded systems, and robotics — every project I've shipped from <strong>silicon layouts</strong> to <strong>autonomous bots</strong>. Filter by tag or scroll through the lot."
+permalink: /projects/
+---
+
+{% comment %}
+  Build a unique list of tags across all projects for the filter row.
+  Then loop the projects (newest first).
+  Each card gets data-tags="..." (space-separated) so the filter JS in script.js works.
+{% endcomment %}
+
+{% assign all_tags = "" | split: "," %}
+{% for p in site.projects %}
+  {% for t in p.tags %}
+    {% assign all_tags = all_tags | push: t %}
+  {% endfor %}
+{% endfor %}
+{% assign all_tags = all_tags | uniq | sort %}
+
+<div class="filters reveal" data-target=".project">
+  <button class="filter-chip is-active" data-filter="all">All <span class="count">{{ site.projects | size }}</span></button>
+  {% for t in all_tags %}
+    <button class="filter-chip" data-filter="{{ t }}">{{ t }}</button>
+  {% endfor %}
+</div>
+
+<div class="projects projects--full">
+  {% assign sorted = site.projects | sort: 'date' | reverse %}
+  {% for p in sorted %}
+    <a class="project reveal" data-tilt data-tags="{{ p.tags | join: ' ' }}" href="{{ p.url | relative_url }}">
+      {% if p.icon %}<div class="project__icon">{{ p.icon }}</div>{% endif %}
+      <div class="project__tags">
+        {% for t in p.tags limit: 2 %}<span class="project__tag">{{ t }}</span>{% endfor %}
+      </div>
+      <h3 class="project__title">{{ p.title }}</h3>
+      <p class="project__desc">{{ p.excerpt | strip_html | truncate: 160 }}</p>
+      <div class="project__foot">
+        <span>{{ p.date | date: "%b %Y" }}</span>
+        <span class="project__cta">Read <span>→</span></span>
+      </div>
+    </a>
+  {% endfor %}
+</div>

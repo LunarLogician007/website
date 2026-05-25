@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Saravan Kumar</title>
+  <meta name="description" content="VLSI Design • FPGA/ASIC • Embedded Robotics">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="teal">
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg__grid"></div>
+    <div class="bg__dots"></div>
+    <div class="bg__aurora"><span></span></div>
+    <svg class="bg__circuit" id="bg-circuit" preserveAspectRatio="none"></svg>
+    <div class="bg__noise"></div>
+    <div class="bg__spot" id="bg-spot"></div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" class="nav__logo"><span class="lt">&lt;</span>SK<span class="slash">/</span><span class="gt">&gt;</span></a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="projects.html" class="nav__link">Projects</a>
+      <a href="blog.html" class="nav__link is-active">Blog</a>
+      <a href="about.html" class="nav__link">About</a>
+    </div>
+  </nav>
+
+  <header class="page-head container" data-screen-label="01 Blog Header">
+    <span class="eyebrow reveal">// thinking out loud</span>
+    <h1 class="page-head__title reveal" data-delay="1"><span class="hash">#</span> Blog &amp; Tutorials</h1>
+    <p class="page-head__intro reveal" data-delay="2">
+      Setup guides, lab notes, and the occasional deep dive — written for the next person trying to
+      do the thing I just figured out.
+    </p>
+  </header>
+
+  <section class="container" style="padding-top: 0;">
+    <div class="filters reveal" data-target=".blog">
+      <button class="filter-chip is-active" data-filter="all">All <span class="count">2</span></button>
+      <button class="filter-chip" data-filter="embedded">embedded</button>
+      <button class="filter-chip" data-filter="macos">macos</button>
+      <button class="filter-chip" data-filter="tutorial">tutorial</button>
+      <button class="filter-chip" data-filter="hardware-security">hardware-security</button>
+      <button class="filter-chip" data-filter="docker">docker</button>
+    </div>
+
+    <div class="blog-list">
+      <a class="blog reveal" data-tags="embedded macos tutorial" href="https://lunarlogician007.github.io/website/2026/02/14/macos-keil-uvision-setup-guide.html" target="_blank" rel="noopener">
+        <div class="blog__icon">🖥️</div>
+        <div>
+          <div class="blog__date">Feb 14, 2026</div>
+          <h3 class="blog__title">macOS Setup Guide · Keil µVision &amp; Lab Tools</h3>
+          <p class="blog__desc">Installing Keil µVision on macOS using the Wine compatibility layer, plus drivers and flashing tools for the EE337 lab experiments. End-to-end so you can skip the StackOverflow archaeology.</p>
+          <div class="blog__tags"><span>embedded</span><span>macos</span><span>tutorial</span></div>
+        </div>
+      </a>
+
+      <a class="blog reveal" data-tags="hardware-security docker tutorial" data-delay="1" href="https://lunarlogician007.github.io/website/2026/02/13/chipwhisperer-setup-guide.html" target="_blank" rel="noopener">
+        <div class="blog__icon">🔐</div>
+        <div>
+          <div class="blog__date">Feb 13, 2026</div>
+          <h3 class="blog__title">ChipWhisperer Setup Guide</h3>
+          <p class="blog__desc">Complete setup for running ChipWhisperer in Docker on Windows and Linux — including hardware connectivity for side-channel analysis experiments.</p>
+          <div class="blog__tags"><span>hardware-security</span><span>docker</span><span>tutorial</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <div class="footer__inner">
+      <div class="footer__prompt">
+        <span class="pr">$</span> built with curiosity &amp; solder<span class="cursor"></span>
+      </div>
+      <div class="footer__links">
+        <a class="footer__link" href="https://github.com/LunarLogician007" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="footer__link" href="https://www.linkedin.com/in/saravan-kumar-boddeda-0351b1294" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="footer__link" href="mailto:saravan.kumar@iitb.ac.in">Email ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script src="script.js"></script>
+  <script type="text/babel" src="tweaks.jsx"></script>
+</body>
+</html>

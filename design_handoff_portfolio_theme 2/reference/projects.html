@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Saravan Kumar</title>
+  <meta name="description" content="VLSI Design • FPGA/ASIC • Embedded Robotics">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="teal">
+
+  <!-- ===== animated background ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__grid"></div>
+    <div class="bg__dots"></div>
+    <div class="bg__aurora"><span></span></div>
+    <svg class="bg__circuit" id="bg-circuit" preserveAspectRatio="none"></svg>
+    <div class="bg__noise"></div>
+    <div class="bg__spot" id="bg-spot"></div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ===== nav ===== -->
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" class="nav__logo"><span class="lt">&lt;</span>SK<span class="slash">/</span><span class="gt">&gt;</span></a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link">Home</a>
+      <a href="projects.html" class="nav__link is-active">Projects</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="about.html" class="nav__link">About</a>
+    </div>
+  </nav>
+
+  <!-- ===== page head ===== -->
+  <header class="page-head container" data-screen-label="01 Projects Header">
+    <span class="eyebrow reveal">// the workbench</span>
+    <h1 class="page-head__title reveal" data-delay="1"><span class="hash">#</span> All Projects</h1>
+    <p class="page-head__intro reveal" data-delay="2">
+      Hardware, embedded systems, and robotics — every project I've shipped from <strong>silicon layouts</strong>
+      to <strong>autonomous bots</strong>. Filter by tag or scroll through the lot.
+    </p>
+  </header>
+
+  <!-- ===== filters + grid ===== -->
+  <section class="container" style="padding-top: 0;">
+    <div class="filters reveal" data-target=".project" role="tablist">
+      <button class="filter-chip is-active" data-filter="all">All <span class="count">15</span></button>
+      <button class="filter-chip" data-filter="vlsi">vlsi</button>
+      <button class="filter-chip" data-filter="asic">asic</button>
+      <button class="filter-chip" data-filter="fpga">fpga</button>
+      <button class="filter-chip" data-filter="embedded">embedded</button>
+      <button class="filter-chip" data-filter="8051">8051</button>
+      <button class="filter-chip" data-filter="microcontroller">microcontroller</button>
+      <button class="filter-chip" data-filter="robotics">robotics</button>
+      <button class="filter-chip" data-filter="ros2">ros2</button>
+      <button class="filter-chip" data-filter="ai">ai</button>
+      <button class="filter-chip" data-filter="networking">networking</button>
+      <button class="filter-chip" data-filter="hardware-security">hardware-security</button>
+      <button class="filter-chip" data-filter="side-channel">side-channel</button>
+      <button class="filter-chip" data-filter="cpu-design">cpu-design</button>
+      <button class="filter-chip" data-filter="analog">analog</button>
+      <button class="filter-chip" data-filter="circuits">circuits</button>
+    </div>
+
+    <div class="projects projects--full">
+
+      <a class="project reveal" data-tilt data-tags="embedded 8051" href="https://lunarlogician007.github.io/website/projects/microprosseros-hardware/" target="_blank" rel="noopener">
+        <div class="project__icon">📡</div>
+        <div class="project__tags"><span class="project__tag">embedded</span><span class="project__tag">8051</span></div>
+        <h3 class="project__title">Wave Generation &amp; Non-Linear Circuit</h3>
+        <p class="project__desc">Sine / cosine wave generation using 8051 DAC; frequency analysis through a non-linear diode circuit with FFT.</p>
+        <div class="project__foot"><span>Dec 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="embedded 8051" href="https://lunarlogician007.github.io/website/projects/microprosserors-hardware-amplitutde/" target="_blank" rel="noopener">
+        <div class="project__icon">📈</div>
+        <div class="project__tags"><span class="project__tag">embedded</span><span class="project__tag">8051</span></div>
+        <h3 class="project__title">Amplitude Detection · Coherent Sampling</h3>
+        <p class="project__desc">Quadrature sampling for real-time amplitude detection of frequency components on an 8051 microcontroller.</p>
+        <div class="project__foot"><span>Dec 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="vlsi asic" href="projects/vlsi-design.html">
+        <div class="project__icon">⌬</div>
+        <div class="project__tags"><span class="project__tag">vlsi</span><span class="project__tag">asic</span></div>
+        <h3 class="project__title">Q-Learning Hardware Accelerator</h3>
+        <p class="project__desc">Custom ASIC for Q-learning — single-cycle Q-value updates at 100 MHz, 11.39 µW power envelope.</p>
+        <div class="project__foot"><span>Dec 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="robotics ros2" href="https://lunarlogician007.github.io/website/projects/crop-manipulator-cobot/" target="_blank" rel="noopener">
+        <div class="project__icon">🤖</div>
+        <div class="project__tags"><span class="project__tag">robotics</span><span class="project__tag">ros2</span></div>
+        <h3 class="project__title">Mobile Crop Manipulator Co-Bot</h3>
+        <p class="project__desc">Integrated mobile manipulation with a 6-DOF arm for autonomous pick-and-place tasks built on ROS2.</p>
+        <div class="project__foot"><span>Dec 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="analog circuits" href="https://lunarlogician007.github.io/website/projects/analog-computer/" target="_blank" rel="noopener">
+        <div class="project__icon">∿</div>
+        <div class="project__tags"><span class="project__tag">analog</span><span class="project__tag">circuits</span></div>
+        <h3 class="project__title">Analog Computer</h3>
+        <p class="project__desc">Solves second-order differential equations using op-amp integrator blocks — physics rendered in voltage.</p>
+        <div class="project__foot"><span>Dec 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="networking ai" href="https://lunarlogician007.github.io/website/projects/ai-wifi-rrm/" target="_blank" rel="noopener">
+        <div class="project__icon">📶</div>
+        <div class="project__tags"><span class="project__tag">networking</span><span class="project__tag">ai</span></div>
+        <h3 class="project__title">AI-Assisted Wi-Fi RRM+</h3>
+        <p class="project__desc">NS-3 simulation platform for enterprise Wi-Fi optimization — 31.5% throughput improvement over baseline.</p>
+        <div class="project__foot"><span>Dec 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="vlsi cpu-design verilog" href="https://lunarlogician007.github.io/website/projects/iitb-cpu/" target="_blank" rel="noopener">
+        <div class="project__icon">🖥️</div>
+        <div class="project__tags"><span class="project__tag">vlsi</span><span class="project__tag">cpu-design</span></div>
+        <h3 class="project__title">IITB-CPU V1.5 · 16-bit RISC</h3>
+        <p class="project__desc">16-bit reduced instruction set CPU as a finite state machine with 23 states, fully implemented in Verilog.</p>
+        <div class="project__foot"><span>Jul 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="robotics ros2 slam" href="https://lunarlogician007.github.io/website/projects/autonomous-slam-bot/" target="_blank" rel="noopener">
+        <div class="project__icon">🗺️</div>
+        <div class="project__tags"><span class="project__tag">robotics</span><span class="project__tag">ros2</span></div>
+        <h3 class="project__title">Autonomous SLAM Bot</h3>
+        <p class="project__desc">Simulated autonomous robot with SLAM, AMCL, and Nav2 — built end-to-end with ROS2 and Gazebo.</p>
+        <div class="project__foot"><span>Apr 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="embedded microcontroller 8051 assembly" href="https://lunarlogician007.github.io/website/projects/8051-interfacing/" target="_blank" rel="noopener">
+        <div class="project__icon">⚙️</div>
+        <div class="project__tags"><span class="project__tag">embedded</span><span class="project__tag">microcontroller</span></div>
+        <h3 class="project__title">8051 Microcontroller Interfacing</h3>
+        <p class="project__desc">Configured timers, interrupts, SPI / UART — and implemented RSA encryption from scratch in 8051 Assembly.</p>
+        <div class="project__foot"><span>Apr 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="hardware-security side-channel" href="https://lunarlogician007.github.io/website/projects/hardware-hacking-timing/" target="_blank" rel="noopener">
+        <div class="project__icon">⏱️</div>
+        <div class="project__tags"><span class="project__tag">hardware-security</span><span class="project__tag">side-channel</span></div>
+        <h3 class="project__title">Hardware Hacking · Timing Attack</h3>
+        <p class="project__desc">Exploiting instruction-level timing delays to reveal passwords through side-channel analysis.</p>
+        <div class="project__foot"><span>Mar 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="hardware-security side-channel" href="https://lunarlogician007.github.io/website/projects/hardware-hacking-spa/" target="_blank" rel="noopener">
+        <div class="project__icon">⚡</div>
+        <div class="project__tags"><span class="project__tag">hardware-security</span><span class="project__tag">side-channel</span></div>
+        <h3 class="project__title">SPA on Password Checking</h3>
+        <p class="project__desc">Reading power traces byte-by-byte to crack passwords using Simple Power Analysis.</p>
+        <div class="project__foot"><span>Mar 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="hardware-security side-channel" href="https://lunarlogician007.github.io/website/projects/hardware-hacking-rsa/" target="_blank" rel="noopener">
+        <div class="project__icon">🔐</div>
+        <div class="project__tags"><span class="project__tag">hardware-security</span><span class="project__tag">side-channel</span></div>
+        <h3 class="project__title">SPA on RSA</h3>
+        <p class="project__desc">Tracing the square-and-multiply pattern to extract RSA secret keys through simple power analysis.</p>
+        <div class="project__foot"><span>Mar 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="embedded ai esp32" href="https://lunarlogician007.github.io/website/projects/esp32-chatbot/" target="_blank" rel="noopener">
+        <div class="project__icon">💬</div>
+        <div class="project__tags"><span class="project__tag">embedded</span><span class="project__tag">ai</span></div>
+        <h3 class="project__title">ESP32 AI Chatbot</h3>
+        <p class="project__desc">Real-time AI chatbot on ESP32 using the Gemini API with text-to-speech and a dual-MCU architecture.</p>
+        <div class="project__foot"><span>Jan 2025</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="vlsi fpga digital-design" href="https://lunarlogician007.github.io/website/projects/combinatorial-circuits/" target="_blank" rel="noopener">
+        <div class="project__icon">🔧</div>
+        <div class="project__tags"><span class="project__tag">vlsi</span><span class="project__tag">fpga</span></div>
+        <h3 class="project__title">Combinatorial &amp; Sequential Circuits</h3>
+        <p class="project__desc">Digital circuits in VHDL — ALU, BCD adder, sequence detector, and Fibonacci generator.</p>
+        <div class="project__foot"><span>Dec 2024</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+      <a class="project reveal" data-tilt data-tags="robotics embedded drone" href="https://lunarlogician007.github.io/website/projects/drone-assembly/" target="_blank" rel="noopener">
+        <div class="project__icon">🚁</div>
+        <div class="project__tags"><span class="project__tag">robotics</span><span class="project__tag">embedded</span></div>
+        <h3 class="project__title">Drone Assembly &amp; Calibration</h3>
+        <p class="project__desc">Designed and built a quadcopter with PID control on Arduino Nano and an ESP8266 Wi-Fi remote.</p>
+        <div class="project__foot"><span>Apr 2024</span><span class="project__cta">Read <span>→</span></span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===== footer ===== -->
+  <footer class="footer container" data-screen-label="06 Footer">
+    <div class="footer__inner">
+      <div class="footer__prompt">
+        <span class="pr">$</span> built with curiosity &amp; solder<span class="cursor"></span>
+      </div>
+      <div class="footer__links">
+        <a class="footer__link" href="https://github.com/LunarLogician007" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="footer__link" href="https://www.linkedin.com/in/saravan-kumar-boddeda-0351b1294" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="footer__link" href="mailto:saravan.kumar@iitb.ac.in">Email ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script src="script.js"></script>
+  <script type="text/babel" src="tweaks.jsx"></script>
+</body>
+</html>

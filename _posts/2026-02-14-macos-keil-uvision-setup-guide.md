@@ -2,7 +2,7 @@
 title: "macOS Setup Guide: Keil µVision & Lab Tools"
 description: "Complete guide for installing Keil µVision on macOS using Wine, along with DFU Programmer and serial communication tools for EE337 lab experiments."
 date: 2026-02-14
-tags: [embedded, macos, tutorial, 8051]
+tags: [embedded, macos, tutorial, "8051"]
 icon: "🖥️"
 ---
 

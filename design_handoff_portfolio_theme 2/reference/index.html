@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saravan Kumar — Research Portfolio</title>
+  <meta name="description" content="VLSI Design • FPGA/ASIC • Embedded Robotics">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="teal">
+
+  <!-- ===== animated background ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__grid"></div>
+    <div class="bg__dots"></div>
+    <div class="bg__aurora"><span></span></div>
+    <svg class="bg__circuit" id="bg-circuit" preserveAspectRatio="none"></svg>
+    <div class="bg__noise"></div>
+    <div class="bg__spot" id="bg-spot"></div>
+  </div>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ===== nav ===== -->
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" class="nav__logo"><span class="lt">&lt;</span>SK<span class="slash">/</span><span class="gt">&gt;</span></a>
+    <div class="nav__links">
+      <a href="index.html" class="nav__link is-active">Home</a>
+      <a href="projects.html" class="nav__link">Projects</a>
+      <a href="blog.html" class="nav__link">Blog</a>
+      <a href="about.html" class="nav__link">About</a>
+    </div>
+  </nav>
+
+  <!-- ===== hero ===== -->
+  <header class="hero container" id="top" data-screen-label="01 Hero">
+    <div class="hero__inner">
+      <div class="hero__left">
+        <span class="hero__tag reveal"><span class="ping"></span> VLSI • FPGA • ASIC • Embedded Robotics</span>
+
+        <h1 class="hero__title reveal" data-delay="1">
+          <span class="hero__hi">Hi, I'm <span class="wave">👋</span></span>
+          <span class="hero__name">Saravan Kumar</span>
+        </h1>
+
+        <div class="hero__build reveal" data-delay="2" style="margin-top:18px;font-family:var(--font-display);font-size:clamp(24px,3.2vw,38px);font-weight:500;letter-spacing:-0.02em;color:var(--muted);">
+          <span>I build</span>
+          <span class="hero__cycle" id="hero-cycle">silicon</span>
+        </div>
+
+        <p class="hero__copy reveal" data-delay="3">
+          Undergraduate researcher exploring the intersection of <strong>hardware design</strong>,
+          <strong>embedded systems</strong>, and <strong>intelligent robotics</strong>.
+          From transistor-level layouts to autonomous robots — I love building things that work in the real world.
+        </p>
+
+        <div class="hero__cta reveal" data-delay="4">
+          <a href="#projects" class="btn btn--primary">
+            <span>View Projects</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#experience" class="btn btn--ghost">
+            <span>About Me</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__side reveal" data-delay="2">
+        <div class="hero__portrait" id="hero-portrait">
+          <div class="corners"><span></span><span></span><span></span><span></span></div>
+          <img class="hero__photo" src="https://lunarlogician007.github.io/website/assets/images/profile.jpg" alt="Saravan Kumar" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+          <div class="mono-glyph" style="display:none;">SK</div>
+          <div class="scan"></div>
+        </div>
+        <div class="hero__chip hero__chip--1"><span class="dot"></span> VLSI Domain</div>
+        <div class="hero__chip hero__chip--2"><span class="dot"></span> FPGA &amp; ASIC</div>
+        <div class="hero__chip hero__chip--3"><span class="dot"></span> ROS2 Robotics</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== experience ===== -->
+  <section class="container" id="experience" data-screen-label="02 Experience">
+    <div class="section-head">
+      <div class="section-head__left reveal">
+        <span class="eyebrow">// 01 — what i've been up to</span>
+        <h2 class="section-title"><span class="hash">#</span> Experience</h2>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline__rail"></div>
+      <div class="timeline__progress" id="timeline-progress"></div>
+
+      <article class="timeline__item reveal">
+        <span class="timeline__dot"></span>
+        <div class="timeline__card">
+          <div class="timeline__head">
+            <h3 class="timeline__role">Embedded Systems Intern</h3>
+            <span class="timeline__date">Jun '25 — Nov '25</span>
+          </div>
+          <p class="timeline__org"><strong>Nirixense Technologies</strong> &nbsp;·&nbsp; Guide: Prof. Siddharth Tallur</p>
+          <ul class="timeline__bullets">
+            <li>Engineered a custom self-healing LoRa mesh protocol on STM32WL enabling autonomous multi-hop communication.</li>
+            <li>Designed a layered protocol stack with hop-by-hop reliability and retries, achieving 90%+ packet delivery.</li>
+            <li>Implemented dynamic network adaptation for fast node integration and automatic single-point-of-failure recovery.</li>
+            <li>Extended Beyond-Line-of-Sight (BLOS) communication using mesh with loop prevention to overcome obstacles.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="timeline__item reveal">
+        <span class="timeline__dot"></span>
+        <div class="timeline__card">
+          <div class="timeline__head">
+            <h3 class="timeline__role">Institute Electronics &amp; Robotics Secretary</h3>
+            <span class="timeline__date">Mar '25 — Present</span>
+          </div>
+          <p class="timeline__org"><strong>Institute Technical Council</strong></p>
+          <ul class="timeline__bullets">
+            <li>Leading a 13-member team organising 20+ events, hackathons &amp; discussions for a community of 8000+ enthusiasts.</li>
+            <li>Organizing XLR8'25, the largest tech event for 900+ first-years and guiding bot-building with RPi Pico and gesture control.</li>
+            <li>Optimized the tenure timeline and a budget of INR 0.8 million+ to ensure effective outreach and successful events.</li>
+            <li>Boosted club engagement through social media and hands-on workshops on Docker, IoT, and a month-long ROS2 series.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== projects ===== -->
+  <section class="container" id="projects" data-screen-label="03 Projects">
+    <div class="section-head">
+      <div class="section-head__left reveal">
+        <span class="eyebrow">// 02 — things i've built</span>
+        <h2 class="section-title"><span class="hash">#</span> Featured Projects</h2>
+      </div>
+      <div class="section-head__right reveal">
+        <a href="https://lunarlogician007.github.io/website/projects/" target="_blank" rel="noopener">View all <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="projects">
+      <a class="project reveal" data-tilt href="https://lunarlogician007.github.io/website/projects/microprosseros-hardware/" target="_blank" rel="noopener">
+        <div class="project__tags"><span class="project__tag">embedded</span><span class="project__tag">8051</span></div>
+        <h3 class="project__title">Part 1 &amp; 2 · Wave Generation and Non-Linear Circuit</h3>
+        <p class="project__desc">Sine / cosine wave generation using 8051 DAC and frequency analysis through a non-linear diode circuit with FFT.</p>
+        <div class="project__foot">
+          <span>Dec 2025</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="project reveal" data-tilt href="https://lunarlogician007.github.io/website/projects/microprosserors-hardware-amplitutde/" target="_blank" rel="noopener">
+        <div class="project__tags"><span class="project__tag">embedded</span><span class="project__tag">8051</span></div>
+        <h3 class="project__title">Part 3 · Amplitude Detection via Coherent Sampling</h3>
+        <p class="project__desc">Quadrature sampling technique for real-time amplitude detection of frequency components on an 8051 microcontroller.</p>
+        <div class="project__foot">
+          <span>Dec 2025</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="project reveal" data-tilt href="projects/vlsi-design.html">
+        <div class="project__tags"><span class="project__tag">vlsi</span><span class="project__tag">asic</span></div>
+        <h3 class="project__title">VLSI Design — Q-Learning Hardware Accelerator</h3>
+        <p class="project__desc">Custom ASIC accelerator for Q-learning achieving single-cycle Q-value updates at 100 MHz with 11.39 µW power.</p>
+        <div class="project__foot">
+          <span>Dec 2025</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="project reveal" data-tilt href="https://lunarlogician007.github.io/website/projects/crop-manipulator-cobot/" target="_blank" rel="noopener">
+        <div class="project__tags"><span class="project__tag">robotics</span><span class="project__tag">ros2</span></div>
+        <h3 class="project__title">Mobile Crop Manipulator Co-Bot</h3>
+        <p class="project__desc">Integrated mobile manipulation with a 6-DOF arm for autonomous pick-and-place tasks built end-to-end on ROS2.</p>
+        <div class="project__foot">
+          <span>Dec 2025</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="project reveal" data-tilt href="https://lunarlogician007.github.io/website/projects/ai-wifi-rrm/" target="_blank" rel="noopener">
+        <div class="project__tags"><span class="project__tag">networking</span><span class="project__tag">ai</span></div>
+        <h3 class="project__title">AI-Assisted Wi-Fi RRM+</h3>
+        <p class="project__desc">Built an NS-3 simulation platform for enterprise Wi-Fi optimization, achieving a 31.5% throughput improvement.</p>
+        <div class="project__foot">
+          <span>Dec 2025</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+
+      <a class="project reveal" data-tilt href="https://lunarlogician007.github.io/website/projects/iitb-cpu/" target="_blank" rel="noopener">
+        <div class="project__tags"><span class="project__tag">vlsi</span><span class="project__tag">cpu-design</span></div>
+        <h3 class="project__title">IITB-CPU V1.5 · 16-bit RISC Processor</h3>
+        <p class="project__desc">Designed a 16-bit reduced-instruction-set CPU as a finite-state machine with 23 states, fully implemented in Verilog.</p>
+        <div class="project__foot">
+          <span>Jul 2025</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== blogs ===== -->
+  <section class="container" id="blogs" data-screen-label="04 Blogs">
+    <div class="section-head">
+      <div class="section-head__left reveal">
+        <span class="eyebrow">// 03 — writing &amp; tutorials</span>
+        <h2 class="section-title"><span class="hash">#</span> Blogs &amp; Tutorials</h2>
+      </div>
+      <div class="section-head__right reveal">
+        <a href="https://lunarlogician007.github.io/website/blog/" target="_blank" rel="noopener">View all <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="blogs">
+      <a class="blog reveal" href="https://lunarlogician007.github.io/website/2026/02/14/macos-keil-uvision-setup-guide.html" target="_blank" rel="noopener">
+        <div class="blog__icon">🖥️</div>
+        <div>
+          <div class="blog__date">Feb 14, 2026</div>
+          <h3 class="blog__title">macOS Setup Guide · Keil µVision &amp; Lab Tools</h3>
+          <p class="blog__desc">Installing Keil µVision on macOS using the Wine compatibility layer, plus drivers and flashing tools for EE337 lab experiments.</p>
+          <div class="blog__tags"><span>embedded</span><span>macos</span><span>tutorial</span></div>
+        </div>
+      </a>
+
+      <a class="blog reveal" data-delay="1" href="https://lunarlogician007.github.io/website/2026/02/13/chipwhisperer-setup-guide.html" target="_blank" rel="noopener">
+        <div class="blog__icon">🔐</div>
+        <div>
+          <div class="blog__date">Feb 13, 2026</div>
+          <h3 class="blog__title">ChipWhisperer Setup Guide</h3>
+          <p class="blog__desc">Complete setup for running ChipWhisperer in Docker on Windows and Linux, including hardware connectivity for side-channel analysis.</p>
+          <div class="blog__tags"><span>hardware-security</span><span>docker</span><span>tutorial</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== skills ===== -->
+  <section class="container" id="skills" data-screen-label="05 Skills">
+    <div class="section-head">
+      <div class="section-head__left reveal">
+        <span class="eyebrow">// 04 — the toolbox</span>
+        <h2 class="section-title"><span class="hash">#</span> Technical Skills</h2>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="skill-group reveal">
+        <div class="skill-group__head">
+          <div class="skill-group__icon">&lt;/&gt;</div>
+          <h3 class="skill-group__title">Hardware &amp; HDL</h3>
+        </div>
+        <div class="skill-group__chips">
+          <span class="chip">Verilog</span><span class="chip">VHDL</span><span class="chip">FPGA</span>
+          <span class="chip">Quartus</span><span class="chip">Magic VLSI</span><span class="chip">KiCAD</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal" data-delay="1">
+        <div class="skill-group__head">
+          <div class="skill-group__icon">µC</div>
+          <h3 class="skill-group__title">Embedded Systems</h3>
+        </div>
+        <div class="skill-group__chips">
+          <span class="chip">8051 Assembly</span><span class="chip">ESP32</span><span class="chip">Arduino</span>
+          <span class="chip">Raspberry Pi</span><span class="chip">Embedded C</span><span class="chip">SPI / UART</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal" data-delay="2">
+        <div class="skill-group__head">
+          <div class="skill-group__icon">⌬</div>
+          <h3 class="skill-group__title">Robotics &amp; AI</h3>
+        </div>
+        <div class="skill-group__chips">
+          <span class="chip">ROS2</span><span class="chip">Gazebo</span><span class="chip">SLAM</span>
+          <span class="chip">Nav2</span><span class="chip">Python</span><span class="chip">C++</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal" data-delay="3">
+        <div class="skill-group__head">
+          <div class="skill-group__icon">∑</div>
+          <h3 class="skill-group__title">Tools &amp; Libraries</h3>
+        </div>
+        <div class="skill-group__chips">
+          <span class="chip">MATLAB</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span>
+          <span class="chip">Docker</span><span class="chip">Fusion 360</span><span class="chip">LaTeX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== footer ===== -->
+  <footer class="footer container" data-screen-label="06 Footer">
+    <div class="footer__inner">
+      <div class="footer__prompt">
+        <span class="pr">$</span> built with curiosity &amp; solder<span class="cursor"></span>
+      </div>
+      <div class="footer__links">
+        <a class="footer__link" href="https://github.com/LunarLogician007" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="footer__link" href="https://www.linkedin.com/in/saravan-kumar-boddeda-0351b1294" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="footer__link" href="mailto:saravan.kumar@iitb.ac.in">Email ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- React + Babel for Tweaks panel only -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <script src="script.js"></script>
+  <script type="text/babel" src="tweaks.jsx"></script>
+</body>
+</html>

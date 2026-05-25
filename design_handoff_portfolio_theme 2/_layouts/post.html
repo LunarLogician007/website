@@ -1,0 +1,38 @@
+---
+# _layouts/post.html — blog post.
+# Expected front matter:
+#   title:    (required)
+#   date:     (required)
+#   tags:     [embedded, macos, tutorial]
+#   excerpt:  (optional, becomes the lede)
+#   icon:     🖥️ (optional, single glyph used in the breadcrumb pill)
+layout: default
+---
+<section class="page-head container" data-screen-label="Blog Post">
+  <div class="article">
+
+    <a class="article__back reveal" href="{{ '/blog/' | relative_url }}"><span class="arrow">←</span> Back to blog</a>
+
+    {% if page.tags %}
+    <div class="article__tags reveal" data-delay="1">
+      {% for t in page.tags %}<span class="project__tag">{{ t }}</span>{% endfor %}
+    </div>
+    {% endif %}
+
+    <h1 class="article__title reveal" data-delay="1">{{ page.title }}</h1>
+
+    {% if page.excerpt %}
+    <p class="article__lede reveal" data-delay="2">{{ page.excerpt }}</p>
+    {% endif %}
+
+    <div class="article__meta reveal" data-delay="2">
+      <span class="pill">{{ page.date | date: "%b %d, %Y" }}</span>
+      {% if page.icon %}<span>{{ page.icon }}</span>{% endif %}
+    </div>
+
+    <div class="article__body">
+      {{ content }}
+    </div>
+
+  </div>
+</section>

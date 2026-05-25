@@ -1,0 +1,21 @@
+# _data/experience.yml — used by _layouts/home.html
+# Add or reorder items here; the timeline renders them top-to-bottom.
+
+- role: "Embedded Systems Intern"
+  date: "Jun '25 — Nov '25"
+  org: "Nirixense Technologies"
+  guide: "Guide: Prof. Siddharth Tallur"
+  bullets:
+    - "Engineered a custom self-healing LoRa mesh protocol on STM32WL enabling autonomous multi-hop communication."
+    - "Designed a layered protocol stack with hop-by-hop reliability and retries, achieving 90%+ packet delivery."
+    - "Implemented dynamic network adaptation for fast node integration and automatic single-point-of-failure recovery."
+    - "Extended Beyond-Line-of-Sight (BLOS) communication using mesh with loop prevention to overcome obstacles."
+
+- role: "Institute Electronics & Robotics Secretary"
+  date: "Mar '25 — Present"
+  org: "Institute Technical Council"
+  bullets:
+    - "Leading a 13-member team organising 20+ events, hackathons & discussions for a community of 8000+ enthusiasts."
+    - "Organizing XLR8'25, the largest tech event for 900+ first-years and guiding bot-building with RPi Pico and gesture control."
+    - "Optimized the tenure timeline and a budget of INR 0.8 million+ to ensure effective outreach and successful events."
+    - "Boosted club engagement through social media and hands-on workshops on Docker, IoT, and a month-long ROS2 series."

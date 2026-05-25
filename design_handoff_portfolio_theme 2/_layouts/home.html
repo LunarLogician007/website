@@ -1,0 +1,167 @@
+---
+# _layouts/home.html — used by the homepage (index.html or index.md).
+# Has a static hero/experience/skills/footer, with featured Projects and Blogs
+# pulled dynamically from Jekyll collections (latest 6 / latest 2).
+# Drop this in _layouts/ and set the front matter of your index.md to `layout: home`.
+layout: default
+---
+<header class="hero container" id="top" data-screen-label="01 Hero">
+  <div class="hero__inner">
+    <div class="hero__left">
+      <span class="hero__tag reveal"><span class="ping"></span> VLSI • FPGA • ASIC • Embedded Robotics</span>
+
+      <h1 class="hero__title reveal" data-delay="1">
+        <span class="hero__hi">Hi, I'm <span class="wave">👋</span></span>
+        <span class="hero__name">Saravan Kumar</span>
+      </h1>
+
+      <div class="hero__build reveal" data-delay="2" style="margin-top:18px;font-family:var(--font-display);font-size:clamp(24px,3.2vw,38px);font-weight:500;letter-spacing:-0.02em;color:var(--muted);">
+        <span>I build</span>
+        <span class="hero__cycle" id="hero-cycle">silicon</span>
+      </div>
+
+      <p class="hero__copy reveal" data-delay="3">
+        Undergraduate researcher exploring the intersection of <strong>hardware design</strong>,
+        <strong>embedded systems</strong>, and <strong>intelligent robotics</strong>.
+        From transistor-level layouts to autonomous robots — I love building things that work in the real world.
+      </p>
+
+      <div class="hero__cta reveal" data-delay="4">
+        <a href="{{ '/projects/' | relative_url }}" class="btn btn--primary">
+          <span>View Projects</span><span class="arrow">→</span>
+        </a>
+        <a href="{{ '/about/' | relative_url }}" class="btn btn--ghost"><span>About Me</span></a>
+      </div>
+    </div>
+
+    <div class="hero__side reveal" data-delay="2">
+      <div class="hero__portrait" id="hero-portrait">
+        <div class="corners"><span></span><span></span><span></span><span></span></div>
+        <img class="hero__photo" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Saravan Kumar" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+        <div class="mono-glyph" style="display:none;">SK</div>
+        <div class="scan"></div>
+      </div>
+      <div class="hero__chip hero__chip--1"><span class="dot"></span> VLSI Domain</div>
+      <div class="hero__chip hero__chip--2"><span class="dot"></span> FPGA &amp; ASIC</div>
+      <div class="hero__chip hero__chip--3"><span class="dot"></span> ROS2 Robotics</div>
+    </div>
+  </div>
+</header>
+
+{% comment %}
+  Experience timeline — keep this section in your index.md's content,
+  OR move the items into _data/experience.yml and loop them here.
+  For simplicity, the layout itself only owns the heading and the rail;
+  it injects markdown content (your bullet items) where you put `{{ content }}` below.
+  If you want this fully data-driven, see the _data/experience.yml approach in the README.
+{% endcomment %}
+
+<section class="container" id="experience" data-screen-label="02 Experience">
+  <div class="section-head">
+    <div class="section-head__left reveal">
+      <span class="eyebrow">// 01 — what i've been up to</span>
+      <h2 class="section-title"><span class="hash">#</span> Experience</h2>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <div class="timeline__rail"></div>
+    <div class="timeline__progress" id="timeline-progress"></div>
+
+    {% for item in site.data.experience %}
+    <article class="timeline__item reveal">
+      <span class="timeline__dot"></span>
+      <div class="timeline__card">
+        <div class="timeline__head">
+          <h3 class="timeline__role">{{ item.role }}</h3>
+          <span class="timeline__date">{{ item.date }}</span>
+        </div>
+        <p class="timeline__org"><strong>{{ item.org }}</strong>{% if item.guide %} &nbsp;·&nbsp; {{ item.guide }}{% endif %}</p>
+        <ul class="timeline__bullets">
+          {% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container" data-screen-label="03 Featured Projects">
+  <div class="section-head">
+    <div class="section-head__left reveal">
+      <span class="eyebrow">// 02 — things i've built</span>
+      <h2 class="section-title"><span class="hash">#</span> Featured Projects</h2>
+    </div>
+    <div class="section-head__right reveal">
+      <a href="{{ '/projects/' | relative_url }}">View all <span>→</span></a>
+    </div>
+  </div>
+
+  <div class="projects">
+    {% assign featured = site.projects | sort: 'date' | reverse | slice: 0, 6 %}
+    {% for p in featured %}
+      <a class="project reveal" data-tilt href="{{ p.url | relative_url }}">
+        <div class="project__tags">
+          {% for t in p.tags limit: 2 %}<span class="project__tag">{{ t }}</span>{% endfor %}
+        </div>
+        <h3 class="project__title">{{ p.title }}</h3>
+        <p class="project__desc">{{ p.excerpt | strip_html | truncate: 160 }}</p>
+        <div class="project__foot">
+          <span>{{ p.date | date: "%b %Y" }}</span>
+          <span class="project__cta">Read case study <span>→</span></span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container" data-screen-label="04 Blogs">
+  <div class="section-head">
+    <div class="section-head__left reveal">
+      <span class="eyebrow">// 03 — writing &amp; tutorials</span>
+      <h2 class="section-title"><span class="hash">#</span> Blogs &amp; Tutorials</h2>
+    </div>
+    <div class="section-head__right reveal">
+      <a href="{{ '/blog/' | relative_url }}">View all <span>→</span></a>
+    </div>
+  </div>
+
+  <div class="blogs">
+    {% for post in site.posts limit: 2 %}
+      <a class="blog reveal" href="{{ post.url | relative_url }}">
+        <div class="blog__icon">{{ post.icon | default: '📝' }}</div>
+        <div>
+          <div class="blog__date">{{ post.date | date: "%b %d, %Y" }}</div>
+          <h3 class="blog__title">{{ post.title }}</h3>
+          <p class="blog__desc">{{ post.excerpt | strip_html | truncate: 200 }}</p>
+          <div class="blog__tags">
+            {% for t in post.tags %}<span>{{ t }}</span>{% endfor %}
+          </div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container" data-screen-label="05 Skills">
+  <div class="section-head">
+    <div class="section-head__left reveal">
+      <span class="eyebrow">// 04 — the toolbox</span>
+      <h2 class="section-title"><span class="hash">#</span> Technical Skills</h2>
+    </div>
+  </div>
+
+  <div class="skills">
+    {% for group in site.data.skills %}
+    <div class="skill-group reveal">
+      <div class="skill-group__head">
+        <div class="skill-group__icon">{{ group.icon }}</div>
+        <h3 class="skill-group__title">{{ group.title }}</h3>
+      </div>
+      <div class="skill-group__chips">
+        {% for chip in group.chips %}<span class="chip">{{ chip }}</span>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

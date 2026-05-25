@@ -1,0 +1,17 @@
+# _data/skills.yml — used by _layouts/home.html
+
+- title: "Hardware & HDL"
+  icon: "</>"
+  chips: [Verilog, VHDL, FPGA, Quartus, Magic VLSI, KiCAD]
+
+- title: "Embedded Systems"
+  icon: "µC"
+  chips: ["8051 Assembly", ESP32, Arduino, "Raspberry Pi", "Embedded C", "SPI / UART"]
+
+- title: "Robotics & AI"
+  icon: "⌬"
+  chips: [ROS2, Gazebo, SLAM, Nav2, Python, "C++"]
+
+- title: "Tools & Libraries"
+  icon: "∑"
+  chips: [MATLAB, NumPy, Matplotlib, Docker, "Fusion 360", LaTeX]

@@ -2,7 +2,7 @@
 title: "Part 3: Amplitude Detection using Coherent Sampling"
 description: "Quadrature sampling technique for real-time amplitude detection of frequency components on an 8051 microcontroller"
 date: 2025-12-14
-tags: [embedded, 8051, signal-processing]
+tags: [embedded, "8051", signal-processing]
 icon: "📊"
 featured: true
 guide: "EE337 — Microprocessors Lab"

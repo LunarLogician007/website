@@ -1,0 +1,58 @@
+---
+# _layouts/project.html — individual project case study.
+# Extend default and wrap the rendered markdown body in the article scaffolding.
+# Expected front matter on each project's .md file:
+#   title:       (required)
+#   excerpt:     (optional, becomes the lede)
+#   date:        (required)
+#   tags:        [vlsi, asic, ...]
+#   cover_image: /assets/images/foo.png   (optional)
+#   course:      EE671 — VLSI Design       (optional)
+#   team:        Hemang Dave, ...          (optional, comma-separated string OR list)
+#   tools:       Cadence Genus, Innovus    (optional)
+layout: default
+---
+<section class="page-head container" data-screen-label="Project Detail">
+  <div class="article">
+
+    <a class="article__back reveal" href="{{ '/projects/' | relative_url }}"><span class="arrow">←</span> Back to all projects</a>
+
+    {% if page.tags %}
+    <div class="article__tags reveal" data-delay="1">
+      {% for t in page.tags %}<span class="project__tag">{{ t }}</span>{% endfor %}
+    </div>
+    {% endif %}
+
+    <h1 class="article__title reveal" data-delay="1">{{ page.title }}</h1>
+
+    {% if page.excerpt %}
+    <p class="article__lede reveal" data-delay="2">{{ page.excerpt }}</p>
+    {% endif %}
+
+    <div class="article__meta reveal" data-delay="2">
+      {% if page.date %}<span class="pill">{{ page.date | date: "%b %Y" }}</span>{% endif %}
+      {% if page.course %}<span>{{ page.course }}</span>{% endif %}
+      <span class="dot">·</span>
+      <span>IIT Bombay</span>
+    </div>
+
+    {% if page.cover_image %}
+    <div class="article__cover reveal" data-delay="2" style="height: auto; padding: 0;">
+      <img src="{{ page.cover_image | relative_url }}" alt="{{ page.title }}" style="position: relative; z-index: 1; display: block; width: 100%; height: auto;">
+    </div>
+    {% endif %}
+
+    <div class="article__body">
+      {{ content }}
+    </div>
+
+    {% if page.team or page.tools or page.course %}
+    <div class="article__credits">
+      {% if page.team %}<div><strong>Team:</strong> {{ page.team | join: ' · ' }}</div>{% endif %}
+      {% if page.course %}<div><strong>Course:</strong> {{ page.course }} · IIT Bombay</div>{% endif %}
+      {% if page.tools %}<div><strong>Tools:</strong> {{ page.tools | join: ' · ' }}</div>{% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>

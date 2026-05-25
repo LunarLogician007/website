@@ -2,7 +2,7 @@
 title: "Part 1 & 2: Wave Generation and Non-Linear Circuit"
 description: "Sine/Cosine wave generation using 8051 DAC and frequency analysis through a non-linear diode circuit with FFT"
 date: 2025-12-15
-tags: [embedded, 8051, signal-processing]
+tags: [embedded, "8051", signal-processing]
 icon: "📡"
 featured: true
 guide: "EE337 — Microprocessors Lab"
