@@ -25,8 +25,11 @@ permalink: /projects/
 <div class="projects projects--full">
   {% assign sorted = site.projects | sort: 'date' | reverse %}
   {% for p in sorted %}
-    <a class="project reveal" data-tilt data-tags="{{ p.tags | join: ' ' }}" href="{{ p.url | relative_url }}">
-      {% if p.icon %}<div class="project__icon">{{ p.icon }}</div>{% endif %}
+    {% assign thumb = p.thumbnail | default: p.cover_image %}
+    <a class="project reveal{% if thumb %} project--has-thumb{% endif %}" data-tilt data-tags="{{ p.tags | join: ' ' }}" href="{{ p.url | relative_url }}">
+      {% if thumb %}
+      <div class="project__thumb"><img src="{{ thumb | relative_url }}" alt="{{ p.title }}" loading="lazy"></div>
+      {% elsif p.icon %}<div class="project__icon">{{ p.icon }}</div>{% endif %}
       <div class="project__tags">
         {% for t in p.tags limit: 2 %}<span class="project__tag">{{ t }}</span>{% endfor %}
       </div>

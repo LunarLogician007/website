@@ -100,7 +100,11 @@ layout: default
   <div class="projects">
     {% assign featured = site.projects | sort: 'date' | reverse | slice: 0, 6 %}
     {% for p in featured %}
-      <a class="project reveal" data-tilt href="{{ p.url | relative_url }}">
+      {% assign thumb = p.thumbnail | default: p.cover_image %}
+      <a class="project reveal{% if thumb %} project--has-thumb{% endif %}" data-tilt href="{{ p.url | relative_url }}">
+        {% if thumb %}
+        <div class="project__thumb"><img src="{{ thumb | relative_url }}" alt="{{ p.title }}" loading="lazy"></div>
+        {% endif %}
         <div class="project__tags">
           {% for t in p.tags limit: 2 %}<span class="project__tag">{{ t }}</span>{% endfor %}
         </div>
