@@ -1,5 +1,6 @@
 ---
 title: "ASTRA • AI-assisted RTL timing optimization"
+short_title: "ASTRA"
 portfolio_order: 3
 date: 2026-09-15
 tags: [vlsi, ai, verilog]

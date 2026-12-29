@@ -1,5 +1,6 @@
 ---
 title: "Pipelined RISC-V SoC"
+short_title: "RISC-V"
 portfolio_order: 5
 date: 2026-05-01
 tags: [cpu-design, asic, fpga, vlsi]

@@ -1,4 +1,5 @@
 ---
+entry: /assets/images/1_chip.png
 title: "ChipWhisperer Setup Guide"
 description: "Step-by-step guide for setting up ChipWhisperer with Docker on Windows and Linux for side-channel analysis experiments."
 date: 2026-02-13

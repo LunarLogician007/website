@@ -1,4 +1,5 @@
 ---
+entry: /assets/images/portrait.webp
 layout: page
 title: About Me
 eyebrow: whoami

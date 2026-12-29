@@ -1,4 +1,5 @@
 ---
+entry: /assets/images/1_keil.png
 layout: page
 title: Blog &amp; Tutorials
 eyebrow: thinking out loud
@@ -15,7 +16,7 @@ permalink: /blog/
 {% endfor %}
 {% assign all_tags = all_tags | uniq | sort_natural %}
 
-<div class="filters reveal" data-target=".blog">
+<div class="filters" data-target=".blog">
   <button class="filter-chip is-active" data-filter="all">All <span class="count">{{ site.posts | size }}</span></button>
   {% for t in all_tags %}
     <button class="filter-chip" data-filter="{{ t }}">{{ t }}</button>

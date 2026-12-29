@@ -8,10 +8,10 @@ layout: default
 <header class="hero container" id="top" data-screen-label="01 Hero">
   <div class="hero__inner">
     <div class="hero__left">
-      <span class="hero__tag reveal"><span class="ping"></span> VLSI • FPGA • ASIC • Embedded Robotics</span>
+      <span class="hero__tag reveal"><span class="ping"></span> VLSI • FPGA • ASIC • Robotics</span>
 
       <h1 class="hero__title reveal" data-delay="1">
-        <span class="hero__hi">Hi, I'm <span class="wave">👋</span></span>
+        <span class="hero__hi"><img class="profile" width="88" height="88" src="{{ '/assets/images/portrait.webp' | relative_url }}" alt="Saravan Kumar Boddeda">Hi, I'm <span class="wave">👋</span></span>
         <span class="hero__name">Saravan Kumar</span>
       </h1>
 
@@ -34,17 +34,18 @@ layout: default
       </div>
     </div>
 
-    <div class="hero__side reveal" data-delay="2">
-      <div class="hero__portrait" id="hero-portrait">
-        <div class="corners"><span></span><span></span><span></span><span></span></div>
-        <img class="hero__photo" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Saravan Kumar" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-        <div class="mono-glyph" style="display:none;">SK</div>
-        <div class="scan"></div>
-      </div>
-      <div class="hero__chip hero__chip--1"><span class="dot"></span> VLSI Domain</div>
-      <div class="hero__chip hero__chip--2"><span class="dot"></span> FPGA &amp; ASIC</div>
-      <div class="hero__chip hero__chip--3"><span class="dot"></span> ROS2 Robotics</div>
-    </div>
+  <div class="assembly">
+   <div class="stack">
+   {% assign deck = site.projects | where_exp: 'item', 'item.portfolio_order != nil' | sort: 'portfolio_order' | reverse %}
+   {% for item in deck %}
+     <a style="--order:{{ item.portfolio_order }}" class="slide n{{ item.portfolio_order }}" href="{{ item.url | relative_url }}" aria-label="Open {{ item.title | escape }}">
+      <img src="{{ '/assets/thumbs/' | relative_url }}{{ item.portfolio_order }}.webp" alt="">
+      <span><b>0{{ item.portfolio_order }}</b> {{ item.short_title }}</span>
+      {% if item.portfolio_order == 1 %}<canvas width="300" height="390" aria-hidden="true"></canvas>{% endif %}
+     </a>
+   {% endfor %}
+   </div>
+  </div>
   </div>
 </header>
 
@@ -100,7 +101,7 @@ layout: default
   <div class="projects">
     {% assign featured = site.projects | where_exp: 'item', 'item.portfolio_order != nil' | sort: 'portfolio_order' %}
     {% for p in featured %}
-      {% assign thumb = p.thumbnail | default: p.cover_image %}
+      {% capture thumb %}/assets/thumbs/{{ p.portfolio_order }}.webp{% endcapture %}
       <a class="project reveal{% if p.portfolio_order == 1 %} project--lead{% endif %}{% if thumb %} project--has-thumb{% endif %}" data-tilt href="{{ p.url | relative_url }}">
         {% if thumb %}
         <div class="project__thumb{% if p.portfolio_order and p.portfolio_order != 1 and p.portfolio_order != 4 %} project__thumb--data{% endif %}"><img src="{{ thumb | relative_url }}?v={{ site.time | date: "%s" }}" alt="{{ p.title }}" loading="lazy"></div>

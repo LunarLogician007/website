@@ -1,4 +1,5 @@
 ---
+short_title: "FFT"
 portfolio_order: 4
 title: "Frequency Analysis of a Nonlinear Circuit"
 description: "Sine/Cosine wave generation using 8051 DAC and frequency analysis through a non-linear diode circuit with FFT"

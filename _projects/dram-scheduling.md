@@ -1,5 +1,6 @@
 ---
 title: "Adaptive DRAM scheduling"
+short_title: "DRAM"
 portfolio_order: 6
 date: 2026-10-27
 tags: [cpu-design, simulation]

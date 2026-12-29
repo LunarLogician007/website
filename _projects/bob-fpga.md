@@ -1,5 +1,6 @@
 ---
 title: "Bob • An FPGA inside an FPGA"
+short_title: "Bob"
 portfolio_order: 2
 date: 2026-09-27
 tags: [fpga, verilog, digital-design]

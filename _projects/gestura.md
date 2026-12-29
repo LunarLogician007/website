@@ -1,5 +1,6 @@
 ---
 title: "Gestura • Haptic hand exoskeleton"
+short_title: "Gestura"
 portfolio_order: 1
 date: 2026-04-01
 tags: [robotics, embedded, fpga]
@@ -15,7 +16,7 @@ Try closing your hand around an imaginary ball. Your fingers keep going until th
 
 ## Prototype demonstration
 
-<video controls playsinline preload="metadata" poster="{{ '/assets/images/gestura-demo.jpg' | relative_url }}" style="display:block;width:100%;height:auto" aria-label="Gestura glove and laptop demonstration">
+<video controls playsinline preload="none" poster="{{ '/assets/images/gestura-demo.jpg' | relative_url }}" style="display:block;width:100%;height:auto" aria-label="Gestura glove and laptop demonstration">
   <source src="{{ '/assets/video/gestura.mp4' | relative_url }}" type="video/mp4">
   <a href="{{ '/assets/video/gestura.mp4' | relative_url }}">Watch the Gestura demonstration</a>
 </video>
