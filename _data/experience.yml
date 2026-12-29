@@ -1,6 +1,12 @@
 # _data/experience.yml — used by _layouts/home.html
 # Add or reorder items here; the timeline renders them top-to-bottom.
 
+- role: "EEG Hardware Intern"
+  date: "Jun '26 — Jul '26"
+  org: "Temple"
+  bullets:
+    - "I worked on low-noise PCB hardware for acquiring EEG signals. The circuit design and implementation details are covered by an NDA."
+
 - role: "Embedded Systems Intern"
   date: "Jun '25 — Nov '25"
   org: "Nirixense Technologies"

@@ -14,12 +14,17 @@ thumbnail: /assets/images/astra.png
 
 A timing report points to cells and nets. The designer has to find the expression or register in the source that caused the delay. I co-built ASTRA to connect those two views and test proposed RTL edits against the same constraints.
 
-## How we evaluated a rewrite
+## Why one good edit can hide another
 
-1. Synthesize the baseline with **Yosys** and use **OpenSTA** to locate the paths with the least slack.
-2. Map the paths back to RTL. Generate separate edits for independent bottlenecks and try compatible changes together.
-3. Repeat synthesis and timing analysis. Compare worst negative slack, total negative slack and area against the baseline.
-4. Check sequential equivalence against the original RTL. We also tested the checker with intentionally faulty changes.
+Suppose two independent paths miss timing by almost the same amount. Shortening the slower one moves the other to the top of the report. The headline worst slack barely changes, even though the first edit worked.
+
+We let separate agents target different paths and then tried compatible edits together. After each rewrite we ran synthesis and timing again under the same constraints. We looked at the worst violation, the sum of violations across endpoints and the area cost. That gave us a way to see whether an edit helped one path at the expense of the rest of the design.
+
+## What counts as a correct rewrite?
+
+A faster arithmetic expression is only useful if it produces the right bits on the right cycle. We tested the checker with deliberately faulty rewrites as well as equivalent ones. For single-clock designs, our flow could use EQY or build a comparison circuit in Yosys and try temporal induction.
+
+When a proof remained inconclusive, a bounded check could still find a failing sequence of inputs. We recorded the depth limit because a bug could surface one cycle beyond it. Multiple clocks made that distinction especially important. Two unrelated clocks can arrive in different orders, so a test that advances every register together can skip real behaviors.
 
 ## Reading the result
 

@@ -30,7 +30,7 @@ layout: default
     {% assign cover = page.cover_image | default: page.thumbnail %}
     {% if cover %}
     <div class="article__cover reveal" data-delay="2" style="height: auto; padding: 0;">
-      <img src="{{ cover | relative_url }}" alt="{{ page.title }}" style="position: relative; z-index: 1; display: block; width: 100%; height: auto;">
+      <img src="{{ cover | relative_url }}?v={{ site.time | date: "%s" }}" alt="{{ page.title }}" style="position: relative; z-index: 1; display: block; width: 100%; height: auto;">
     </div>
     {% endif %}
 

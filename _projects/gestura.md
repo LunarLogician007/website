@@ -8,6 +8,10 @@ tools: [PYNQ-Z2, Verilog, C++, Python, MuJoCo]
 thumbnail: /assets/images/gestura-demo.jpg
 ---
 
+## Closing a hand around a virtual object
+
+Try closing your hand around an imaginary ball. Your fingers keep going until they touch your palm. In a simulation the virtual hand can stop at the surface of the ball, even as the real fingers continue moving. I built Gestura to bring that moment of contact back to the wearer.
+
 ## Prototype demonstration
 
 <video controls playsinline preload="metadata" poster="{{ '/assets/images/gestura-demo.jpg' | relative_url }}" style="display:block;width:100%;height:auto" aria-label="Gestura glove and laptop demonstration">
@@ -19,7 +23,7 @@ thumbnail: /assets/images/gestura-demo.jpg
 
 ## From hand motion to virtual contact
 
-I built Gestura to answer a tactile question. If I close my hand around a virtual object, how can I feel where its surface begins?
+In the photograph below, the white links follow the fingers as they bend. The small boards at the joints carry encoders that measure rotation. Flex sensors provide another view of finger bending, while the inertial sensors help describe how the hand itself is moving. That separation matters when the wearer rotates a wrist while keeping the same grip.
 
 The exoskeleton combines flex sensors, encoders and inertial measurement units. I implemented the acquisition logic in **Verilog on a PYNQ-Z2**, using an I2C multiplexer and daisy-chained encoders to read multiple channels.
 
@@ -33,5 +37,7 @@ The exoskeleton combines flex sensors, encoders and inertial measurement units. 
 C++ and Python code fuse the sensor readings into a hand state and stream it to **MuJoCo**. The simulation computes contact between the virtual hand and its surroundings.
 
 I mapped collisions back to two kinds of feedback. Servos resist movement, while vibration motors signal contact. As the wearer responds, the sensors capture the next hand position and the loop repeats.
+
+Consider closing just the index finger. Until the simulated fingertip reaches an object, the hand model follows the incoming pose. At contact, a vibration can mark the instant of impact, while resistance gives the finger a physical cue about the virtual surface. One interaction passes through the FPGA, the hand model, the simulator and the actuators before it reaches the wearer again.
 
 I developed Gestura as a course project under the guidance of Prof. Siddharth Tallur at IIT Bombay.
