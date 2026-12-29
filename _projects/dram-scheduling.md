@@ -6,8 +6,10 @@ tags: [cpu-design, simulation]
 course: "CS 683 · Advanced Computer Architecture"
 description: "I used read-queue occupancy to decide when demand reads should jump ahead of speculative prefetches in ChampSim."
 tools: [ChampSim, C++]
-thumbnail: /assets/images/dram-scheduling.svg
+thumbnail: /assets/images/dram-scheduling.png
 ---
+
+*Read-queue occupancy from our CS 683 simulations. Each curve shows how often the queue reached at least the depth on the horizontal axis.*
 
 ## When should a prefetch wait?
 

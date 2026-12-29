@@ -6,8 +6,10 @@ tags: [cpu-design, asic, fpga, vlsi]
 course: "EE 705 · VLSI Design Lab"
 description: "From GPIO interrupts on a five-stage processor to closing thousands of short timing paths in a 100 MHz ASIC layout."
 tools: [Vivado, Cadence Genus, Cadence Innovus]
-thumbnail: /assets/images/riscv-soc.svg
+thumbnail: /assets/images/riscv-soc.jpg
 ---
+
+*Final routed layout of our RISC-V SoC, from the EE 705 team report.*
 
 ## My part in the processor
 

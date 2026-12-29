@@ -5,8 +5,10 @@ date: 2026-09-27
 tags: [fpga, verilog, digital-design]
 description: "I built a 400-LUT fabric on a PYNQ-Z2 and a toolchain that loads new designs over JTAG without rebuilding the host."
 tools: [Verilog, Vivado, VPR, Python, DirtyJTAG]
-thumbnail: /assets/images/bob-fpga.svg
+thumbnail: /assets/images/bob-fpga.png
 ---
+
+*Vivado worst slack across six host builds, M21 through M26. Each bar represents a different implementation of Bob on the XC7Z020.*
 
 ## Two bitstreams, one board
 

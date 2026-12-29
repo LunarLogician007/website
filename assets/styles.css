@@ -1204,3 +1204,7 @@ section { position: relative; padding: 110px 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+.project__thumb--data img { object-fit: contain; background: white; }
+.project__thumb--data::after { display: none; }
+.project:hover .project__thumb--data img { transform: none; }

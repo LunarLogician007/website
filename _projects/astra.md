@@ -5,8 +5,10 @@ date: 2026-09-15
 tags: [vlsi, ai, verilog]
 description: "Can an AI rewrite shorten a critical path without changing the circuit? We tested that question across six RTL designs."
 tools: [Verilog, Yosys, OpenSTA, Sequential equivalence checking]
-thumbnail: /assets/images/astra.svg
+thumbnail: /assets/images/astra.png
 ---
+
+*Pre-route timing for the multiply-accumulate chain. Both slack values moved closer to zero after the rewrite.*
 
 ## Following a timing violation back to RTL
 
