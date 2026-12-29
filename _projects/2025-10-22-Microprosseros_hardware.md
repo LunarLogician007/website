@@ -1,5 +1,6 @@
 ---
-title: "Part 1 & 2: Wave Generation and Non-Linear Circuit"
+portfolio_order: 4
+title: "Frequency Analysis of a Nonlinear Circuit"
 description: "Sine/Cosine wave generation using 8051 DAC and frequency analysis through a non-linear diode circuit with FFT"
 date: 2025-12-15
 tags: [embedded, "8051", signal-processing]

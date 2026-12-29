@@ -1,6 +1,6 @@
 ---
 title: "ASTRA • AI-assisted RTL timing optimization"
-portfolio_order: 2
+portfolio_order: 3
 date: 2026-09-15
 tags: [vlsi, ai, verilog]
 description: "Can an AI rewrite shorten a critical path without changing the circuit? We tested that question across six RTL designs."

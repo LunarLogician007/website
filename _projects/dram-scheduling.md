@@ -1,6 +1,6 @@
 ---
 title: "Adaptive DRAM scheduling"
-portfolio_order: 4
+portfolio_order: 6
 date: 2026-10-27
 tags: [cpu-design, simulation]
 course: "CS 683 · Advanced Computer Architecture"

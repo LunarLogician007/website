@@ -1,6 +1,6 @@
 ---
 title: "Bob • An FPGA inside an FPGA"
-portfolio_order: 1
+portfolio_order: 2
 date: 2026-09-27
 tags: [fpga, verilog, digital-design]
 description: "I built a 400-LUT fabric on a PYNQ-Z2 and a toolchain that loads new designs over JTAG without rebuilding the host."

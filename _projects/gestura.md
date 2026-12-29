@@ -1,11 +1,12 @@
 ---
 title: "Gestura • Haptic hand exoskeleton"
-portfolio_order: 6
+portfolio_order: 1
 date: 2026-04-01
 tags: [robotics, embedded, fpga]
 description: "A wearable hand controller turns collisions in MuJoCo into resistance and vibration that the wearer can feel."
 tools: [PYNQ-Z2, Verilog, C++, Python, MuJoCo]
-thumbnail: /assets/images/gestura-demo.jpg
+thumbnail: /assets/images/gestura.jpg
+cover_image: /assets/images/gestura-demo.jpg
 ---
 
 ## Closing a hand around a virtual object

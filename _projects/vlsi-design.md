@@ -1,5 +1,5 @@
 ---
-portfolio_order: 5
+portfolio_order: 7
 title: "VLSI Design — Q-Learning Hardware Accelerator"
 description: "We pipelined a maze-solving agent to update one Q-value per cycle, then traced a hold violation back to the forwarding logic."
 date: 2025-12-01

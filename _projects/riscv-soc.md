@@ -1,6 +1,6 @@
 ---
 title: "Pipelined RISC-V SoC"
-portfolio_order: 3
+portfolio_order: 5
 date: 2026-05-01
 tags: [cpu-design, asic, fpga, vlsi]
 course: "EE 705 · VLSI Design Lab"
