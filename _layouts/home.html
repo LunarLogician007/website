@@ -98,7 +98,7 @@ layout: default
   </div>
 
   <div class="projects">
-    {% assign featured = site.projects | sort: 'date' | reverse | slice: 0, 6 %}
+    {% assign featured = site.projects | where_exp: 'item', 'item.portfolio_order != nil' | sort: 'portfolio_order' %}
     {% for p in featured %}
       {% assign thumb = p.thumbnail | default: p.cover_image %}
       <a class="project reveal{% if thumb %} project--has-thumb{% endif %}" data-tilt href="{{ p.url | relative_url }}">

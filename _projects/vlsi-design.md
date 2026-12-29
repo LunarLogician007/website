@@ -1,4 +1,5 @@
 ---
+portfolio_order: 5
 title: "VLSI Design — Q-Learning Hardware Accelerator"
 description: "Custom ASIC accelerator for Q-learning achieving single-cycle Q-value updates at 100 MHz with 11.39 µW power"
 date: 2025-12-01
