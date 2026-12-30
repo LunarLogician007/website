@@ -1565,3 +1565,12 @@ mark{background:var(--accent);color:var(--bg);box-shadow:.16em 0 var(--accent),-
 .filters .filter-chip{transition:background-color .18s ease,color .18s ease,border-color .18s ease;font-weight:500}
 .hero__cycle{width:15ch}
 .hero__cycle:after{display:none}
+
+/* Keep each tag at its intrinsic height, even in the lead card's taller grid. */
+.project__tags,.article__tags{align-items:center}
+.project__tag{display:inline-flex;align-items:center;justify-content:center;line-height:1.4;text-align:center}
+@media(min-width:900px){
+  .projects .project--lead{padding-block:28px;grid-template-rows:auto auto 1fr auto}
+  .project--lead .project__tags{align-self:start}
+  .project--lead .project__thumb{margin-block:-28px}
+}
